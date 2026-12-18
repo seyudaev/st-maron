@@ -1,0 +1,183 @@
+/* ==========================================================================
+   Варианты дизайна сайта: «Купол», «Небо», «Летопись», «Маронцы».
+   Подключается после style.css; каждый вариант включается классом на body.
+   ========================================================================== */
+
+/* ---------- общее для страниц вариантов ---------- */
+.v-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;padding:9px 16px;background:#0F1830;color:#fff;font-size:.9375rem;text-align:center}
+.v-banner a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:var(--ochre);text-decoration-thickness:2px;text-underline-offset:3px}
+.v-hero-place{margin:0 0 10px;font-size:var(--fs-lead);line-height:1.4;color:var(--muted)}
+
+/* ==========================================================================
+   1. «КУПОЛ» — сдержанный, архитектурный
+   ========================================================================== */
+.v-kupol .v-hero{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);min-height:calc(100vh - 85px);border-bottom:1px solid var(--line)}
+.v-kupol .v-hero-text{align-self:center;padding:clamp(28px,4vw,64px) clamp(24px,5vw,96px) clamp(32px,4vw,64px) max(var(--gutter),calc((100vw - var(--wrap)) / 2))}
+.v-kupol .v-hero-text .display{font-size:clamp(2.125rem,1rem + 4vw,4rem)}
+.v-kupol .v-hero-photo{position:relative;margin:0;min-height:560px;background:var(--sky-soft)}
+.v-kupol .v-hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.v-kupol .v-hero-photo figcaption{position:absolute;left:24px;bottom:22px;padding:6px 12px;border-radius:3px;background:rgba(245,247,249,.92);color:var(--night);font-size:.875rem}
+.v-kupol .day-browser{margin:30px 0 0;padding:2px 0 2px 24px;border-left:2px solid var(--ochre)}
+@media (max-width:899px){
+  .v-kupol .v-hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .v-kupol .v-hero-photo{order:-1;min-height:0;height:min(66vw,420px)}
+  .v-kupol .v-hero-photo figcaption{left:var(--gutter);bottom:14px}
+  .v-kupol .v-hero-text{padding:24px var(--gutter) 40px}
+}
+.v-kupol .btn,.v-kupol .icon-btn{border-radius:3px}
+.v-kupol .section{border-top:1px solid var(--line)}
+.v-kupol .section-sky{border-top:0}
+.v-kupol .panel{border-radius:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.v-kupol .news-photo,.v-kupol .tile-photo,.v-kupol .album-photo{border-radius:0}
+.v-kupol .news-date{color:var(--muted);font-weight:500}
+.v-kupol .news-card{border-top:2px solid var(--night);padding-top:14px}
+.v-kupol .news-photo{margin-top:4px}
+.v-kupol .ann-more{border-radius:3px}
+.v-kupol .band{border-radius:0}
+.v-kupol .arch{box-shadow:0 0 0 1.5px var(--night)}
+.v-kupol .arch-45{border-radius:50% 50% 0 0 / 40% 40% 0 0}
+.v-kupol .arch-34{border-radius:50% 50% 0 0 / 37.5% 37.5% 0 0}
+.v-kupol .split--flip .arch-pair .arch-34{border-radius:50% 50% 0 0 / 37.5% 37.5% 0 0}
+
+/* ==========================================================================
+   2. «НЕБО» — живой, иллюстративный; небо зависит от времени суток
+   ========================================================================== */
+.v-nebo{--sky-top:#8FBEE6;--sky-bot:#E6EFF8;--sky-ink:#1B2A4A;--sky-hill:#9FBE9F;--sky-cloud:#fff}
+:root[data-time="morning"] .v-nebo{--sky-top:#6F8CC2;--sky-bot:#F2C778;--sky-ink:#fff;--sky-hill:#8794A8;--sky-cloud:#FBE3C4}
+:root[data-time="evening"] .v-nebo{--sky-top:#2C3568;--sky-bot:#EE9A52;--sky-ink:#fff;--sky-hill:#4B5079;--sky-cloud:#E7A981}
+:root[data-time="night"] .v-nebo{--sky-top:#0D1832;--sky-bot:#2A3C67;--sky-ink:#F5F7F9;--sky-hill:#22304F;--sky-cloud:rgba(255,255,255,.14)}
+.v-nebo .v-sky{position:relative;overflow:hidden;padding:clamp(24px,4vh,56px) 0 clamp(230px,36.1vw,540px);background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-bot) 100%);color:var(--sky-ink)}
+.v-nebo .v-sky-art{position:absolute;left:0;right:0;bottom:0;display:block;width:100%;height:auto;color:var(--sky-ink)}
+.v-nebo .v-sky-art path,.v-nebo .v-sky-art circle{vector-effect:non-scaling-stroke}
+.v-nebo .v-sky-art--m{display:none}
+.v-nebo .v-sky-text{position:relative;z-index:2;max-width:min(720px,58%)}
+.v-nebo .v-sky-text .display{font-size:clamp(2.125rem,.9rem + 4.4vw,4.375rem);color:inherit}
+.v-nebo .v-hero-place{color:inherit;opacity:.86}
+.v-nebo .v-sky-card{margin:28px 0 0;padding:clamp(18px,2.6vw,34px) clamp(18px,2.8vw,40px);border-radius:28px;background:rgba(255,255,255,.93);box-shadow:0 24px 60px rgba(15,24,44,.2);color:var(--night)}
+.v-nebo .hero-actions{justify-content:flex-start}
+.v-nebo .hero-actions .btn-secondary{border-color:currentColor;color:inherit}
+.v-nebo .hero-actions .text-link{color:inherit;text-decoration-color:currentColor}
+.v-nebo .v-times{position:absolute;top:14px;right:var(--gutter);z-index:3;display:flex;gap:3px;padding:4px;border-radius:999px;background:rgba(255,255,255,.3);backdrop-filter:blur(6px)}
+.v-nebo .v-times button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.875rem;font-weight:500;cursor:pointer}
+.v-nebo .v-times button:hover{background:rgba(255,255,255,.25)}
+.v-nebo .v-times button[aria-pressed="true"]{background:#fff;color:var(--night);font-weight:600}
+.v-nebo .s-sun,.v-nebo .s-moon,.v-nebo .s-stars,.v-nebo .s-dawn{display:none}
+:root[data-time="day"] .v-nebo .s-sun,:root[data-time="morning"] .v-nebo .s-sun{display:block}
+:root[data-time="evening"] .v-nebo .s-dawn,:root[data-time="evening"] .v-nebo .s-clouds{display:block}
+:root[data-time="night"] .v-nebo .s-moon,:root[data-time="night"] .v-nebo .s-stars{display:block}
+:root[data-time="night"] .v-nebo .s-clouds{display:block;opacity:.5}
+:root[data-time="day"] .v-nebo .s-clouds,:root[data-time="morning"] .v-nebo .s-clouds{display:block}
+@media (max-width:760px){
+  .v-nebo .v-sky{padding:58px 0 0}
+  .v-nebo .v-sky-text{max-width:none}
+  .v-nebo .v-sky-art--d{display:none}
+  .v-nebo .v-sky-art--m{display:block;position:static;margin-top:16px}
+  .v-nebo .v-times{top:10px;left:var(--gutter);right:var(--gutter);justify-content:center}
+}
+@media (max-width:640px){.v-banner{padding:7px 12px;font-size:.875rem}.v-banner .v-banner-more{display:none}}
+.v-nebo .news-photo,.v-nebo .tile-photo{border-radius:22px}
+.v-nebo .panel{border-radius:32px}
+.v-nebo .band{border-radius:40px}
+.v-nebo .btn{min-height:54px;padding-inline:28px}
+.v-nebo .tile{padding:16px;border-radius:28px;background:#fff;box-shadow:0 12px 32px rgba(27,42,74,.08)}
+.v-nebo .tiles{grid-auto-columns:80%;padding-bottom:14px}
+.v-nebo .tiles .tile-photo{margin-bottom:10px}
+.v-nebo .section-sky{background:linear-gradient(180deg,var(--sky-soft),#fff)}
+.v-nebo .arch{border-radius:50% 50% 28px 28px / 50% 50% 24px 24px;box-shadow:0 0 0 8px #fff,0 24px 56px rgba(27,42,74,.2)}
+.v-nebo .arch-pair .arch{box-shadow:0 0 0 5px #fff,0 14px 34px rgba(27,42,74,.16)}
+.v-nebo .news-card--text{border-top-width:6px;border-radius:0}
+
+/* ==========================================================================
+   3. «ЛЕТОПИСЬ» — классический, книжный
+   ========================================================================== */
+.v-letopis{--lime:#F5F1E8;--sky-soft:#EEE8DA;--sky:#E2DAC8;--ochre:#B98A2B;--ochre-hover:#A67A22;--ochre-deep:#6F4F0C;--ochre-soft:#EFE4C8;
+  --line:#D9D0BB;--field:#C9BFA6;--night:#1E2233;--body:#3C3B45;--muted:#6A665C;--radius:0;--radius-lg:0}
+.v-letopis .site-header{border-bottom:3px double var(--night)}
+.v-letopis .site-nav a[aria-current="page"]{border-color:var(--ochre)}
+.v-mast{padding:clamp(24px,4vw,60px) 0 22px;border-bottom:1px solid var(--night);text-align:center}
+.v-orn{display:flex;justify-content:center;gap:5px;margin-bottom:18px;color:var(--ochre)}
+.v-orn svg{width:22px;height:30px}
+.v-mast h1{max-width:22ch;margin:0 auto;font-size:clamp(1.875rem,1.15rem + 3.3vw,3.5rem);font-weight:500;line-height:1.1}
+.v-mast .v-hero-place{margin:14px 0 0;font-family:var(--font-display);font-style:italic;font-size:1.1875rem;color:var(--muted)}
+.v-rule{width:96px;height:6px;margin:18px auto 0;border-top:1px solid var(--night);border-bottom:1px solid var(--night)}
+.v-lead{padding:clamp(24px,4vw,48px) 0;border-bottom:1px solid var(--night)}
+.v-lead-grid{display:grid;gap:28px;align-items:start}
+.v-kiot{margin:0 auto;max-width:280px;padding:10px;border:3px double var(--night);border-radius:52% 52% 0 0 / 40% 40% 0 0;background:#fff}
+.v-kiot img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:48% 48% 0 0 / 36% 36% 0 0}
+.v-lead-cap{margin-top:10px;font-family:var(--font-display);font-style:italic;font-size:.9375rem;color:var(--muted);text-align:center}
+.v-inv{max-width:46ch;margin:0 0 20px;font-family:var(--font-display);font-size:clamp(1.25rem,1.1rem + .6vw,1.625rem);line-height:1.45;color:var(--night)}
+.v-inv::first-letter{float:left;margin:8px 12px 0 0;font-size:3.8em;line-height:.76;font-weight:500;color:var(--ochre-deep)}
+.v-letopis .v-lead .day-browser{margin-top:28px;padding:clamp(16px,2.6vw,28px);border:1px solid var(--night);outline:1px solid var(--night);outline-offset:4px}
+.v-letopis .v-lead .hero-actions{margin-top:28px}
+@media (min-width:900px){.v-lead-grid{grid-template-columns:300px minmax(0,1fr);gap:clamp(40px,6vw,96px)}.v-kiot{margin:0}}
+.v-letopis .btn,.v-letopis .icon-btn{border-radius:0}
+.v-letopis .btn-primary{background:var(--night);border-color:var(--night);color:#fff}
+.v-letopis .btn-primary:hover{background:var(--ochre-deep);border-color:var(--ochre-deep)}
+.v-letopis .btn-secondary:hover{background:rgba(30,34,51,.06)}
+.v-letopis .section-head{flex-direction:column;align-items:center;text-align:center}
+.v-letopis .section-head h2{display:inline-block;margin-bottom:6px;padding:0 56px 10px;background:no-repeat center bottom / 44px 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 12'%3E%3Cpath d='M1 11V7a4 4 0 0 1 8 0v4M18 11V5a4 4 0 0 1 8 0v6M35 11V7a4 4 0 0 1 8 0v4' fill='none' stroke='%23B98A2B' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+.v-letopis .home-ann .panel{border-radius:0;background:transparent;box-shadow:inset 0 0 0 1px var(--night)}
+.v-letopis .news-card{border-top:1px solid var(--night);padding-top:14px}
+.v-letopis .news-photo{aspect-ratio:16/10;border-radius:0}
+.v-letopis .news-date{font-family:var(--font-display);font-style:italic;font-weight:500;color:var(--muted)}
+.v-letopis .news-title{font-weight:500}
+.v-letopis .ann-more{border-radius:0}
+.v-letopis .tiles{grid-auto-flow:row;grid-template-columns:repeat(2,1fr);overflow:visible}
+.v-letopis .tile{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.v-letopis .tile-photo{border-radius:0;aspect-ratio:16/10}
+.v-letopis .band{border-radius:0;background:var(--night)}
+.v-letopis .band h2{font-weight:500}
+.v-letopis .arch{box-shadow:0 0 0 1.5px var(--night)}
+.v-letopis .split-media .arch{box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--night)}
+@media (min-width:900px){
+  .v-letopis .home-ann{grid-template-columns:minmax(0,1fr)}
+  .v-letopis .home-ann .news-grid{position:relative;grid-template-columns:1fr 1fr;column-gap:56px}
+  .v-letopis .home-ann .news-grid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+  .v-letopis .tiles{grid-template-columns:repeat(5,1fr)}
+}
+.v-letopis .section-sky{background:var(--sky-soft)}
+.v-letopis .site-footer{border-top:4px double var(--ochre)}
+
+/* ==========================================================================
+   4. «МАРОНЦЫ» — тёплый, семейный
+   ========================================================================== */
+.v-maroncy{--radius:18px;--radius-lg:28px;--lime:#FFFAF0;--sky-soft:#FFF1D4;--sky:#FFE6BC;--ochre:#F1B63C;--ochre-hover:#E3A62C;
+  --ochre-soft:#FFE6AD;--line:#EFE2C8;--night:#233055;--sky-deep:#4F8BC7}
+.v-maroncy .site-header{background:var(--ochre);border-bottom:0}
+.v-maroncy .brand-sub{color:rgba(27,42,74,.75)}
+.v-maroncy .site-nav a{color:var(--night)}
+.v-maroncy .site-nav a:hover{border-color:rgba(27,42,74,.35)}
+.v-maroncy .header-cta{background:#fff;border-color:#fff}
+.v-maroncy .header-cta:hover{background:#FFF3D8;border-color:#FFF3D8}
+.v-maroncy .menu-btn{border-color:var(--night)}
+.v-warm{position:relative;padding:clamp(20px,3.4vw,48px) 0 clamp(24px,4vw,56px)}
+.v-warm::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(190px,26vw,320px);background:var(--ochre)}
+.v-warm .wrap{position:relative}
+.v-warm .display{max-width:19ch;margin:0 auto;font-size:clamp(2.125rem,1rem + 4.4vw,4.25rem);text-align:center}
+.v-warm-place{margin:10px 0 26px;text-align:center;font-size:var(--fs-lead);color:var(--night)}
+.v-warm-grid{display:grid;gap:20px}
+.v-warm-card{padding:clamp(20px,3.4vw,44px);border-radius:36px;background:#fff;box-shadow:0 20px 50px rgba(120,78,10,.16)}
+.v-warm-photo{margin:0;overflow:hidden;border-radius:36px;background:var(--sky-soft)}
+.v-warm-photo img{width:100%;height:100%;min-height:300px;object-fit:cover;object-position:50% 58%}
+@media (min-width:900px){.v-warm-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:stretch}}
+.v-maroncy .ribbon-bar{top:27px;height:16px}
+.v-maroncy .ribbon-elapsed{top:27px;height:16px}
+.v-maroncy .tick{top:21px;width:3px;height:28px}
+.v-maroncy .now{top:26px;width:18px;height:18px;border-width:4px}
+.v-maroncy .tiles{grid-auto-columns:78%;gap:16px;padding-bottom:14px}
+.v-maroncy .tile{padding:16px;border-radius:28px;background:#fff}
+.v-maroncy .tile-photo{margin-bottom:12px;border-radius:20px}
+.v-maroncy .tile:nth-child(1){background:#FFF1D4}
+.v-maroncy .tile:nth-child(2){background:#E6F1E4}
+.v-maroncy .tile:nth-child(3){background:#FBE6EA}
+.v-maroncy .tile:nth-child(4){background:#E9EEF9}
+.v-maroncy .tile:nth-child(5){background:#F3EAF6}
+.v-maroncy .tile-text{color:var(--body)}
+.v-maroncy .section-sky{background:var(--sky-soft)}
+.v-maroncy .section-head h2{display:inline-block;padding-bottom:4px;background:linear-gradient(transparent 70%,var(--ochre) 70%)}
+.v-maroncy .panel{border-radius:36px;background:#fff;box-shadow:0 14px 36px rgba(120,78,10,.1)}
+.v-maroncy .news-photo{border-radius:24px}
+.v-maroncy .band{border-radius:40px}
+.v-maroncy .arch{box-shadow:0 0 0 8px #fff,0 18px 44px rgba(120,78,10,.2)}
+.v-maroncy .arch-pair .arch{box-shadow:0 0 0 5px #fff,0 12px 30px rgba(120,78,10,.18)}
+.v-maroncy .icon-btn{border-color:var(--line);background:#fff}

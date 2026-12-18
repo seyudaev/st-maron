@@ -258,10 +258,11 @@ def footer(no_gap=False):
             '</div></footer>')
 
 
-def page(path, title, body, active="", desc="", body_class="", head="", no_gap=False):
+def page(path, title, body, active="", desc="", body_class="", head="", no_gap=False, base=""):
     full = f"{title} — {SITE['name']}" if title != SITE["name"] else f"{SITE['name']} в Старых Панех"
     out = (f'<!DOCTYPE html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n'
-           '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+           + (f'<base href="{base}">\n' if base else "")
+           + '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
            f'<title>{e(full)}</title>\n<meta name="description" content="{e(desc)}">\n'
            '<meta name="theme-color" content="#1B2A4A">\n'
            '<link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">\n'
@@ -315,16 +316,7 @@ def choice(name, options, default=0, cls=""):
 
 
 # ───────────────────────── страницы ─────────────────────────
-def home():
-    today = max(dt.date.today() - dt.timedelta(days=3), D(SCHEDULE[0]["d"]))
-    hero = (f'<section class="hero"><div class="wrap hero-grid"><div>'
-            '<h1 class="display">Храм преподобного Марона Пустынника Сирийского</h1>'
-            f'<p class="hero-place">{e(SITE["place"])}</p>{day_browser()}'
-            '<div class="hero-actions"><a class="btn btn-primary" href="raspisanie.html">Расписание на месяц</a>'
-            '<a class="btn btn-secondary" href="treby.html">Подать записку</a>'
-            '<a class="text-link" href="kontakty.html">Как добраться</a></div></div>'
-            f'<figure class="hero-figure arch arch-45">{img(IMG + "church/24.jpg", "Храм преподобного Марона Пустынника Сирийского в Старых Панех", 900, 1095, loading="")}</figure>'
-            '</div></section>')
+def home_sections():
     cards = "".join(news_card(n) for n in NEWS[:6])
     anns = "".join(ann_item(a) for a in ANNOUNCEMENTS[:5])
     news = (f'<section class="section"><div class="wrap"><div class="home-ann"><div>'
@@ -362,7 +354,19 @@ def home():
              '<p>У каждого есть возможность поддержать приход — пожертвованием, трудом или молитвой. Записку о здравии или упокоении можно подать в храме или на сайте.</p></div>'
              '<div class="band-actions"><a class="btn btn-primary" href="pomoshh.html">Помочь храму</a>'
              '<a class="btn btn-quiet" href="treby.html">Подать записку</a></div></div></div></section>')
-    page("index.html", SITE["name"], hero + news + parish + saint + church + help_, "home",
+    return news + parish + saint + church + help_
+
+
+def home():
+    hero = (f'<section class="hero"><div class="wrap hero-grid"><div>'
+            '<h1 class="display">Храм преподобного Марона Пустынника Сирийского</h1>'
+            f'<p class="hero-place">{e(SITE["place"])}</p>{day_browser()}'
+            '<div class="hero-actions"><a class="btn btn-primary" href="raspisanie.html">Расписание на месяц</a>'
+            '<a class="btn btn-secondary" href="treby.html">Подать записку</a>'
+            '<a class="text-link" href="kontakty.html">Как добраться</a></div></div>'
+            f'<figure class="hero-figure arch arch-45">{img(IMG + "church/24.jpg", "Храм преподобного Марона Пустынника Сирийского в Старых Панех", 900, 1095, loading="")}</figure>'
+            '</div></section>')
+    page("index.html", SITE["name"], hero + home_sections(), "home",
          "Храм преподобного Марона Пустынника Сирийского в Старых Панех: расписание богослужений, новости прихода, воскресная школа, социальное служение.",
          body_class="page-home", no_gap=True)
 
@@ -596,9 +600,12 @@ if __name__ == "__main__":
     helpers = {"icon": icon, "e": e, "img": img, "dstr": dstr, "mark": mark, "sprite": SPRITE, "page": page,
                "MONTHS_NAME": MONTHS_NAME, "MONTHS_GEN": MONTHS_GEN, "DOW_SHORT": DOW_SHORT, "DOW": DOW,
                "SCHEDULE": SCHEDULE, "NEWS": NEWS, "ANNOUNCEMENTS": ANNOUNCEMENTS, "CLERGY": CLERGY,
-               "ALBUMS": ALBUMS, "SITE": SITE, "write": write}
+               "ALBUMS": ALBUMS, "SITE": SITE, "write": write, "home_sections": home_sections,
+               "day_browser": day_browser, "sprite": SPRITE}
     admin.build(ROOT, helpers)
     brand.build(ROOT, helpers)
+    import variants  # noqa: E402
+    variants.build(ROOT, helpers)
     with open(os.path.join(ROOT, "assets", "img", "mark.svg"), "w", encoding="utf-8") as f:
         f.write(MARK_FILE)
     print("Готово.")
