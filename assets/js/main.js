@@ -248,15 +248,34 @@
     dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
   }
 
-  /* ---------- Формы дизайн-прототипа ---------- */
+  /* ---------- Формы дизайн-прототипа: проверка поля, состояние отправки ---------- */
   $$('.js-proto-form').forEach(function (f) {
+    var field = $('textarea[required], input[required]', f);
+    var error = field ? document.getElementById(field.getAttribute('aria-describedby').split(' ').filter(function (id) { return /-error$/.test(id); })[0]) : null;
+    function setError(on) {
+      if (!field || !error) return;
+      field.setAttribute('aria-invalid', on ? 'true' : 'false');
+      if (error) error.hidden = !on;
+    }
+    if (field) field.addEventListener('input', function () { if (field.value.trim()) setError(false); });
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
+      var btn = $('button[type="submit"]', f);
+      if (field && !field.value.trim()) {
+        setError(true);
+        field.focus();
+        return;
+      }
+      setError(false);
       var done = f.nextElementSibling;
       if (!done || !done.classList.contains('form-done')) return;
-      f.hidden = true;
-      done.hidden = false;
-      done.focus();
+      if (btn) { btn.setAttribute('aria-busy', 'true'); btn.disabled = true; }
+      setTimeout(function () {
+        if (btn) { btn.removeAttribute('aria-busy'); btn.disabled = false; }
+        f.hidden = true;
+        done.hidden = false;
+        done.focus();
+      }, reduceMotion ? 0 : 900);
     });
   });
 })();

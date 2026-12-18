@@ -1,50 +1,69 @@
 /* ==========================================================================
    Храм преподобного Марона Пустынника Сирийского
-   Фирменный стиль «Небо и купол» — таблица стилей публичной части
+   Айдентика 3.0 «Под открытым небом» — таблица стилей публичной части
    ========================================================================== */
 
 /* ---------- Шрифты (хранятся локально, обе гарнитуры с кириллицей) ---------- */
-@font-face{font-family:"Piazzolla";src:url("../fonts/Piazzolla-cyrillic.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Piazzolla";src:url("../fonts/Piazzolla-latin.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Piazzolla";src:url("../fonts/Piazzolla-italic-cyrillic.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Piazzolla";src:url("../fonts/Piazzolla-italic-latin.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";src:url("../fonts/CormorantGaramond-cyrillic.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";src:url("../fonts/CormorantGaramond-latin.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";src:url("../fonts/CormorantGaramond-italic-cyrillic.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";src:url("../fonts/CormorantGaramond-italic-latin.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Golos Text";src:url("../fonts/GolosText-cyrillic.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Golos Text";src:url("../fonts/GolosText-latin.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
-/* ---------- Токены ---------- */
+/* ---------- Токены айдентики (комплект assets/brand/brand.css) ---------- */
 :root{
-  /* цвет */
-  --ochre:#D9A441;        /* охра стен храма */
-  --ochre-hover:#C8912C;
-  --ochre-deep:#7A560E;   /* охра, безопасная для мелкого текста */
-  --ochre-soft:#F8EBCF;
-  --sky:#D3E4F3;          /* небо */
-  --sky-soft:#EAF1F8;
-  --sky-deep:#4F8BC7;     /* дневное небо */
-  --night:#1B2A4A;        /* ночь: тёмные поверхности и заголовки */
-  --night-2:#27395F;
-  --lime:#F5F7F9;         /* известь: фон страницы */
-  --body:#3B4453;         /* графит: основной текст */
-  --muted:#5D6879;
-  --line:#D8DFE8;
-  --field:#C3CDDA;
-  --on-night-muted:#B8C4DA;
+  --brand-primary:#63805B; /* мягкий преподобнический зелёный */
+  --brand-strong:#466247;  /* кнопки, ссылки, активные состояния */
+  --brand-mark:#63805B;    /* цвет знака */
+  --brand-sage:#A9B79B;
+  --brand-light:#E5EBDF;
+  --brand-gold:#BEA16E;     /* охра: только декоративные акценты */
+  --color-bg:#F7F4EC;      /* тёплая бумага */
+  --color-surface:#FFFFFF;
+  --color-text:#30382E;
+  --color-muted:#626B5F;
+  --color-border:#D8DED1;
+  --font-heading:"Cormorant Garamond",Georgia,serif;
+  --font-body:"Golos Text",Arial,sans-serif;
+  --radius-button:6px;
+  --radius-card:12px;
+  --shadow-card:0 4px 20px rgba(48,56,46,.05);
+
+  /* внутренние имена токенов, которые используют компоненты сайта */
+  --ochre:var(--brand-strong);
+  --ochre-hover:#3A533B;
+  --ochre-deep:var(--brand-strong);
+  --ochre-soft:var(--brand-light);
+  --gold:var(--brand-gold);
+  --sky:#DDE5D5;
+  --sky-soft:#EEF1E7;
+  --sky-deep:var(--brand-primary);
+  --night:#30382E;         /* заголовки и тёмные поверхности */
+  --night-2:#3D4739;
+  --lime:var(--color-bg);
+  --body:#30382E;
+  --muted:#626B5F;
+  --line:#D8DED1;
+  --field:#AEB8A7;
+  --on-night-muted:#C9CFC2;
+  --error:#8F3535;
 
   /* типографика */
-  --font-display:"Piazzolla",Georgia,"Times New Roman",serif;
+  --font-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --font-text:"Golos Text","Segoe UI",system-ui,Arial,sans-serif;
   --fs-body:clamp(1.0625rem,1.03rem + .18vw,1.125rem);
-  --fs-1:clamp(2.125rem,1.1rem + 4.4vw,4.25rem);
-  --fs-2:clamp(1.875rem,1.3rem + 2.5vw,3rem);
-  --fs-3:clamp(1.5rem,1.22rem + 1.1vw,2.125rem);
-  --fs-4:clamp(1.25rem,1.13rem + .5vw,1.5rem);
+  --fs-1:clamp(2.125rem,1.1rem + 4vw,4rem);
+  --fs-2:clamp(2.125rem,1.2rem + 2.4vw,4rem);
+  --fs-3:clamp(1.75rem,1.45rem + 1.1vw,2.375rem);
+  --fs-4:clamp(1.375rem,1.25rem + .5vw,1.625rem);
   --fs-lead:clamp(1.125rem,1.05rem + .4vw,1.375rem);
 
   /* форма и сетка */
   --wrap:1240px;
   --gutter:clamp(16px,3vw,32px);
-  --radius:6px;
-  --radius-lg:16px;
+  --radius:var(--radius-button);
+  --radius-lg:var(--radius-card);
   --text-max:66ch;
   --tabbar-h:calc(66px + env(safe-area-inset-bottom));
 }
@@ -61,14 +80,14 @@ a{color:inherit}
 button{font:inherit;color:inherit}
 p{margin:0 0 1em}
 p:last-child{margin-bottom:0}
-h1,h2,h3,h4{font-family:var(--font-display);font-weight:500;color:var(--night);line-height:1.15;margin:0 0 .5em;text-wrap:balance;letter-spacing:-.01em}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:500;color:var(--night);line-height:1.12;margin:0 0 .5em;text-wrap:balance;letter-spacing:0}
 h1{font-size:var(--fs-2)}
 h2{font-size:var(--fs-3)}
-h3{font-size:var(--fs-4)}
+h3{font-size:var(--fs-4);font-weight:600}
 ul,ol{padding-left:1.2em}
 
 :focus-visible{outline:3px solid var(--ochre-deep);outline-offset:3px;border-radius:4px}
-.on-dark :focus-visible,.site-footer :focus-visible{outline-color:var(--ochre)}
+.on-dark :focus-visible,.site-footer :focus-visible{outline-color:var(--brand-sage)}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip-link{position:absolute;left:var(--gutter);top:-60px;z-index:100;background:var(--night);color:#fff;padding:10px 16px;border-radius:8px}
 .skip-link:focus{top:8px;color:#fff}
@@ -80,13 +99,20 @@ ul,ol{padding-left:1.2em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 24px;border:1.5px solid transparent;border-radius:999px;font-weight:600;font-size:1.0625rem;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .1s ease}
 .btn:active{transform:translateY(1px)}
 .btn .icon{width:20px;height:20px}
-.btn-primary{background:var(--ochre);border-color:var(--ochre);color:var(--night)}
+.btn[aria-busy="true"]{position:relative;color:transparent!important}
+.btn[aria-busy="true"]::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border:2.5px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:btn-spin .8s linear infinite}
+.on-dark .btn[aria-busy="true"]::after,.form-done .btn[aria-busy="true"]::after{border-color:rgba(48,56,46,.3);border-top-color:#30382E}
+@keyframes btn-spin{to{transform:rotate(360deg)}}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
+.btn-primary{background:var(--ochre);border-color:var(--ochre);color:#fff}
 .btn-primary:hover{background:var(--ochre-hover);border-color:var(--ochre-hover)}
+.on-dark .btn-primary,.form-done .btn-primary{background:var(--brand-sage);border-color:var(--brand-sage);color:var(--night)}
+.on-dark .btn-primary:hover,.form-done .btn-primary:hover{background:#B9C5AD;border-color:#B9C5AD}
 .btn-secondary{background:transparent;border-color:var(--night);color:var(--night)}
 .btn-secondary:hover{background:rgba(27,42,74,.07)}
 .btn-quiet{background:transparent;border-color:rgba(245,247,249,.6);color:#fff}
 .btn-quiet:hover{border-color:#fff;background:rgba(255,255,255,.08)}
-.btn-sm{min-height:42px;padding:6px 16px;font-size:.9375rem}
+.btn-sm{min-height:44px;padding:6px 16px;font-size:.9375rem}
 
 .text-link{color:var(--night);font-weight:600;text-decoration:underline;text-decoration-color:var(--ochre);text-decoration-thickness:2px;text-underline-offset:4px}
 .text-link:hover{text-decoration-color:var(--night)}
@@ -100,16 +126,17 @@ ul,ol{padding-left:1.2em}
 .site-header{position:relative;z-index:30;background:var(--lime)}
 .header-inner{display:flex;align-items:center;gap:12px;min-height:64px;padding-block:10px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0;color:var(--night);text-decoration:none}
-.brand-mark{width:28px;height:40px;flex:none}
-.brand-name{display:block;font-family:var(--font-display);font-weight:500;font-size:.9375rem;line-height:1.22;letter-spacing:-.005em}
+.brand-mark{width:auto;height:42px;flex:none}
+.brand-name{display:block;font-family:var(--font-display);font-weight:600;font-size:1rem;line-height:1.18;letter-spacing:0}
 .brand-sub{display:none;margin-top:2px;font-size:.8125rem;color:var(--muted)}
 .header-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
 .header-cta{display:none;white-space:nowrap}
 .site-nav{display:none}
 .menu-btn{width:44px;height:44px;display:grid;place-items:center;border:1.5px solid var(--night);border-radius:999px;background:transparent;color:var(--night);cursor:pointer}
 @media (min-width:640px){
-  .brand-mark{width:32px;height:46px}
-  .brand-name{font-size:1.0625rem}
+  .brand{gap:14px}
+  .brand-mark{height:52px}
+  .brand-name{font-size:1.125rem}
   .brand-sub{display:block}
 }
 @media (min-width:1100px){
@@ -154,9 +181,9 @@ body.menu-locked{overflow:hidden}
 .arch img{width:100%;height:100%;object-fit:cover}
 
 /* ---------- Главная: первый экран ---------- */
-.hero{padding:clamp(12px,2.5vw,40px) 0 clamp(36px,5vw,80px);background:linear-gradient(180deg,#E2EDF8 0%,var(--lime) 78%)}
+.hero{padding:clamp(12px,2.5vw,40px) 0 clamp(36px,5vw,80px);background:linear-gradient(180deg,var(--brand-light) 0%,var(--lime) 78%)}
 .hero-grid{display:grid;gap:32px}
-.display{font-size:var(--fs-1);line-height:1.03;letter-spacing:-.022em;margin:0 0 10px}
+.display{font-size:var(--fs-1);line-height:1.04;letter-spacing:-.005em;margin:0 0 10px}
 .hero-place{margin:0 0 24px;font-size:var(--fs-lead);line-height:1.4;color:var(--muted)}
 .hero-figure{max-width:300px;margin-inline:auto}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
@@ -176,7 +203,7 @@ body.menu-locked{overflow:hidden}
 
 .ribbon{margin:0 0 12px;user-select:none}
 .ribbon-track{position:relative;height:66px}
-.ribbon-bar{position:absolute;left:0;right:0;top:30px;height:10px;border-radius:999px;background:linear-gradient(90deg,#E9B455 0%,#F0D7A2 16%,#A9CDEB 40%,#6FA5D8 62%,#44679F 82%,#1B2A4A 100%)}
+.ribbon-bar{position:absolute;left:0;right:0;top:30px;height:10px;border-radius:999px;background:linear-gradient(90deg,var(--rb-1,#D9C89E) 0%,var(--rb-2,#E7E0CC) 16%,var(--rb-3,#A9B79B) 40%,var(--rb-4,#7D9674) 62%,var(--rb-5,#466247) 82%,var(--rb-6,#30382E) 100%)}
 .ribbon-elapsed{position:absolute;left:0;top:30px;width:var(--now,0%);height:10px;border-radius:999px 0 0 999px;background:rgba(245,247,249,.5)}
 .ribbon-elapsed[hidden]{display:none}
 .tick{position:absolute;left:var(--x);top:24px;width:2px;height:22px;border-radius:2px;background:var(--night);transform:translateX(-50%)}
@@ -229,7 +256,7 @@ body.menu-locked{overflow:hidden}
 .news-photo{aspect-ratio:3/2;overflow:hidden;border-radius:var(--radius);background:var(--sky-soft)}
 .news-photo img{width:100%;height:100%;object-fit:cover}
 .news-date{display:block;margin:14px 0 6px;font-size:.9375rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ochre-deep)}
-.news-title{margin:0 0 6px;font-size:clamp(1.25rem,1.13rem + .5vw,1.4375rem);line-height:1.22}
+.news-title{margin:0 0 6px;font-size:clamp(1.4375rem,1.27rem + .6vw,1.75rem);font-weight:600;line-height:1.2}
 .news-card:hover .news-title,.news-card:focus-visible .news-title{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
 .news-excerpt{margin:0;font-size:1rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .news-card--text{padding-top:18px;border-top:3px solid var(--ochre)}
@@ -354,9 +381,10 @@ body.menu-locked{overflow:hidden}
 .cal-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .cal-title{margin:0;font-size:1.25rem;white-space:nowrap}
 .cal-nav{display:flex;gap:8px}
-.cal-nav .icon-btn{width:40px;height:40px}
+.cal-nav .icon-btn{width:44px;height:44px}
 .cal[hidden],.cal-empty[hidden]{display:none}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+@media (max-width:480px){.box{padding:12px 10px}}
 .cal-dow{padding:6px 0;text-align:center;font-size:.8125rem;font-weight:600;color:var(--muted)}
 .cal-dow.is-sun{color:var(--ochre-deep)}
 .cal-day{position:relative;display:grid;place-items:center;aspect-ratio:1;border:0;border-radius:999px;background:transparent;color:var(--night);font-weight:500;font-size:1rem;font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .15s ease}
@@ -510,8 +538,8 @@ fieldset.field{margin:0 0 22px;padding:0;border:0;min-width:0}
 @media (min-width:720px){.foot-grid{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1100px){.foot-grid{grid-template-columns:1.5fr 1.2fr 1fr 1fr;gap:40px}}
 .site-footer .brand{color:#fff}
-.site-footer .brand-mark{width:30px;height:42px}
-.site-footer .brand-name{color:#fff}
+.site-footer .brand-mark{height:52px}
+.site-footer .brand-name{color:#fff;font-size:1.125rem}
 .site-footer .brand-sub{color:var(--on-night-muted)}
 .foot-text{margin:14px 0 0;font-size:.9375rem;line-height:1.55;color:var(--on-night-muted);max-width:34ch}
 .foot-title{margin:0 0 12px;font-family:var(--font-text);font-size:.9375rem;font-weight:600;letter-spacing:0;color:#B8C4DA}
@@ -522,13 +550,13 @@ fieldset.field{margin:0 0 22px;padding:0;border:0;min-width:0}
 .foot-contacts{display:flex;flex-wrap:wrap;gap:10px 20px;margin:0 0 28px;padding:0;list-style:none;font-weight:600;font-size:1.0625rem}
 .foot-contacts a{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none}
 .foot-contacts a:hover{text-decoration:underline;text-underline-offset:4px}
-.foot-contacts .icon{width:20px;height:20px;color:var(--ochre)}
+.foot-contacts .icon{width:20px;height:20px;color:var(--brand-sage)}
 .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:36px;padding-top:20px;border-top:1px solid rgba(245,247,249,.14);font-size:.875rem;color:#B8C4DA}
 .foot-bottom p{margin:0}
 
 /* ---------- Просмотр фотографий ---------- */
 .lightbox{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent}
-.lightbox::backdrop{background:rgba(15,24,44,.94)}
+.lightbox::backdrop{background:rgba(35,41,34,.94)}
 .lightbox figure{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;height:100%;padding:20px 68px}
 .lightbox img{grid-row:1;width:100%;height:100%;min-height:0;object-fit:contain}
 .lightbox figcaption{grid-row:2;text-align:center;color:#D5DDEB;font-size:.9375rem}
@@ -541,6 +569,20 @@ fieldset.field{margin:0 0 22px;padding:0;border:0;min-width:0}
 
 /* ---------- Утилиты ---------- */
 .no-anim *{animation:none!important;transition:none!important}
+
+/* ---------- Образ преподобного (дизайн-превью): целиком, с полями и подписью ---------- */
+.portrait{margin:0;padding:14px;background:var(--color-surface);border:1px solid var(--color-border);box-shadow:0 0 0 5px var(--color-surface),0 0 0 6px var(--color-border)}
+.portrait img{width:100%;height:auto;aspect-ratio:1136/1385;object-fit:contain}
+.portrait figcaption{margin-top:12px;padding:0 6px;font-size:.9375rem;line-height:1.45;color:var(--color-muted);text-align:center}
+
+/* ---------- Иконки карточек прихода: единая контурная система ---------- */
+.tile-icon{display:grid;place-items:center;width:40px;height:40px;margin-bottom:10px;border-radius:50%;background:var(--brand-light);color:var(--brand-strong)}
+.tile-icon .icon{width:22px;height:22px}
+
+/* ---------- Состояния форм: ошибка и отправка ---------- */
+.field-error{display:block;margin-top:6px;font-size:.9375rem;font-weight:500;color:var(--error)}
+.field-error[hidden]{display:none}
+.input-invalid,input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--error)!important}
 .mt-0{margin-top:0}
 .mt-l{margin-top:clamp(28px,4vw,48px)}
 .center{text-align:center}

@@ -5,6 +5,7 @@ import json
 
 def build(ROOT, H):
     icon, e, img, dstr, mark, sprite, write = H["icon"], H["e"], H["img"], H["dstr"], H["mark"], H["sprite"], H["write"]
+    mark = (lambda cls="", tone="green": H["mark"](cls, tone, "../"))  # страница лежит в /admin/
     D = lambda s: __import__("datetime").date.fromisoformat(s)  # noqa: E731
 
     NAV = [("home", "#home", "Обзор", "layout"), ("news", "#news", "Новости и анонсы", "news"),
@@ -214,7 +215,7 @@ def build(ROOT, H):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Управление сайтом — {e(S["name"])}</title>
-<link rel="icon" href="../assets/img/mark.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="../assets/css/admin.css">
 </head>

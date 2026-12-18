@@ -1,0 +1,12 @@
+:root {
+ --brand-primary:#63805B; --brand-strong:#466247;
+ --brand-mark:#63805B; --brand-sage:#A9B79B;
+ --brand-light:#E5EBDF; --brand-gold:#BEA16E;
+ --color-bg:#F7F4EC; --color-surface:#FFFFFF;
+ --color-text:#30382E; --color-muted:#626B5F;
+ --color-border:#D8DED1;
+ --font-heading:'Cormorant Garamond',Georgia,serif;
+ --font-body:'Golos Text',Arial,sans-serif;
+ --radius-button:6px; --radius-card:12px;
+ --shadow-card:0 4px 20px rgba(48,56,46,.05);
+}

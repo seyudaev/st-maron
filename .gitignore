@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Образ преподобного и бриф айдентики — только в закрытом дизайн-превью, не публикуются
+assets/brand/maron-portrait.webp
+assets/brand/BRIEF.md

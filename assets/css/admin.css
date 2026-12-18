@@ -17,7 +17,7 @@ body.admin{padding-bottom:0;font-size:.9375rem;line-height:1.5}
 .admin-nav .count{padding:0 7px;border-radius:999px;background:var(--ochre);color:var(--night);font-size:.75rem;font-weight:600}
 .admin-nav a[aria-current="page"] .count{background:var(--night);color:#fff}
 .admin-side-foot{margin-left:auto;flex:none}
-.admin-out{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 12px;border:0;background:transparent;color:#D5DCE8;font-weight:500;cursor:pointer}
+.admin-out{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:0;background:transparent;color:#D5DCE8;font-weight:500;cursor:pointer}
 .admin-out:hover{color:#fff}
 @media (min-width:1000px){
   .admin-shell{grid-template-columns:256px minmax(0,1fr)}
@@ -90,6 +90,9 @@ body.admin{padding-bottom:0;font-size:.9375rem;line-height:1.5}
   .table tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
   .table td{padding:0;border:0}
   .table td:first-child{grid-row:1 / span 3}
+  .table tr,.table td{min-width:0;max-width:100%}
+  .table tr:has(td.t:first-child){grid-template-columns:minmax(0,62%) minmax(0,1fr)}
+  .table .status,.table .kind{white-space:normal}
   .table .right{grid-column:2;text-align:left}
   .table .hide-m{display:none}
 }

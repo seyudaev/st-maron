@@ -263,15 +263,15 @@ TIMELINE = [
 ]
 
 PARISH = [
-    {"id": "shkola", "title": "Воскресная школа", "img": "assets/img/parish/school-1.jpg",
+    {"id": "shkola", "title": "Воскресная школа", "img": "assets/img/parish/school-1.jpg", "icon": "book",
      "text": "Воскресная школа — часть прихода. Дети и родители вместе изучают закон Божий, поют, ставят спектакли и готовят праздники для всей общины."},
-    {"id": "klub", "title": "Молодёжный клуб «Маронцы»", "img": "assets/img/gallery/rozhdestvo-2020.jpg",
+    {"id": "klub", "title": "Молодёжный клуб «Маронцы»", "img": "assets/img/gallery/rozhdestvo-2020.jpg", "icon": "users",
      "text": "Клуб существует с 14 июля 2004 года. Пение на литургии, творческие вечера, спектакли, помощь детскому дому и поездки в монастыри."},
-    {"id": "social", "title": "Социальное служение", "img": "assets/img/parish/social.jpg",
+    {"id": "social", "title": "Социальное служение", "img": "assets/img/parish/social.jpg", "icon": "heart",
      "text": "Группа «Милосердие» помогает пожилым и болеющим прихожанам: уход, продукты, средства ухода, праздничные трапезы и консультации."},
-    {"id": "kursy", "title": "Курсы церковного пения", "img": "assets/img/parish/courses.jpg",
+    {"id": "kursy", "title": "Курсы церковного пения", "img": "assets/img/parish/courses.jpg", "icon": "music",
      "text": "С 2005 года курсы готовят регентов, певчих и чтецов. Три отделения, практика в храме и сводный хор «Благозвучие»."},
-    {"id": "palomnichestvo", "title": "Паломничества", "img": "assets/img/gallery/dacha.jpg",
+    {"id": "palomnichestvo", "title": "Паломничества", "img": "assets/img/gallery/dacha.jpg", "icon": "compass",
      "text": "Приход ездит по святым местам: Троице-Сергиева лавра, Валаам, Печоры, Оптина пустынь, Святая земля, Афон, Сербия и Греция."},
 ]
 

@@ -51,6 +51,10 @@ ICONS = {
     "coin": '<circle cx="12" cy="12" r="8"/><path d="M10 16V8h3.5a2.25 2.25 0 0 1 0 4.5H10M10 12.5H8.5M10 14.5H8.5"/>',
     "broom": '<path d="M15 4 10.5 9.5"/><path d="M10.5 9.5 15 14l-3.2 3.8c-2.8-.6-5-2.8-5.8-5.6z"/><path d="M9 13.5l-2.5 4.5M12 15.5l-1.6 3.6"/>',
     "candle": '<path d="M12 3.5c1.4 1.8 2.3 2.8 2.3 4.2a2.3 2.3 0 0 1-4.6 0c0-1.4.9-2.4 2.3-4.2z"/><rect x="9.5" y="12" width="5" height="7.5" rx="1"/><path d="M6.5 19.5h11"/>',
+    "book": '<path d="M12 6.5C10.2 5 7.8 4.5 4.5 4.5v14c3.3 0 5.7.5 7.5 2 1.8-1.5 4.2-2 7.5-2v-14c-3.3 0-5.7.5-7.5 2z"/><path d="M12 6.5v14"/>',
+    "heart": '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+    "music": '<path d="M9 18.5V6l10-2v12.5"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>',
+    "compass": '<circle cx="12" cy="12" r="8.5"/><path d="m15.2 8.8-1.8 4.6-4.6 1.8 1.8-4.6z"/>',
     "eye": '<path d="M3.5 12s3.2-5.5 8.5-5.5S20.5 12 20.5 12s-3.2 5.5-8.5 5.5S3.5 12 3.5 12z"/><circle cx="12" cy="12" r="2.6"/>',
     "trash": '<path d="M5.5 7.5h13M9.5 7.5V5h5v2.5M8 7.5l.8 12h6.4l.8-12M10.5 11v5M13.5 11v5"/>',
     "doc": '<path d="M6.5 4h8l3 3v13h-11z"/><path d="M9.5 11.5h5M9.5 15h5"/>',
@@ -67,22 +71,27 @@ def icon(name, cls="icon"):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
 
 
-SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' \
-         '<linearGradient id="mk" x1="0" y1="0" x2="0" y2="1">' \
-         '<stop offset="0" stop-color="#1B2A4A"/><stop offset=".52" stop-color="#4F8BC7"/><stop offset="1" stop-color="#D9A441"/>' \
-         '</linearGradient></defs></svg>'
+SPRITE = ''
 
 
-def mark(cls=""):
-    return (f'<svg class="brand-mark {cls}" viewBox="0 0 40 56" role="img" aria-label="Знак храма преподобного Марона" focusable="false">'
-            '<path d="M2 54V20a18 18 0 0 1 36 0v34z" fill="url(#mk)"/>'
-            '<path d="M20 9.5v12M14 14.5h12" stroke="#F5F7F9" stroke-width="2.6" stroke-linecap="round"/></svg>')
+def mark(cls="", tone="green", prefix=""):
+    """Утверждённый знак (монограмма с восьмиконечным крестом) из комплекта айдентики 3.0."""
+    return (f'<img class="brand-mark {cls}" src="{prefix}assets/brand/maron-mark-{tone}.svg" alt="" width="562" height="655" decoding="async">')
 
 
-MARK_FILE = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 56"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">'
-             '<stop offset="0" stop-color="#1B2A4A"/><stop offset=".52" stop-color="#4F8BC7"/><stop offset="1" stop-color="#D9A441"/>'
-             '</linearGradient></defs><path d="M2 54V20a18 18 0 0 1 36 0v34z" fill="url(#g)"/>'
-             '<path d="M20 9.5v12M14 14.5h12" stroke="#F5F7F9" stroke-width="2.6" stroke-linecap="round"/></svg>')
+def brand_link(tone="green", prefix=""):
+    return (f'<a class="brand" href="{prefix}index.html">{mark(tone=tone, prefix=prefix)}<span><span class="brand-name">Храм преподобного Марона<br>Пустынника Сирийского</span>'
+            '<span class="brand-sub">в Старых Панех, на Якиманке</span></span></a>')
+
+
+def write_favicon():
+    """Favicon: тот же знак без полей, вписанный в квадрат (форма не меняется)."""
+    src = os.path.join(ROOT, "assets", "brand", "maron-mark-green.svg")
+    with open(src, encoding="utf-8") as f:
+        svg = f.read()
+    svg = svg.replace('viewBox="-12 -12 562 655"', 'viewBox="-46.5 0 631 631"', 1).replace(' role="img" aria-label="Монограмма храма преподобного Марона"', "", 1)
+    with open(os.path.join(ROOT, "assets", "img", "favicon.svg"), "w", encoding="utf-8") as f:
+        f.write(svg)
 
 
 def img(src, alt, w, h, cls="", loading="lazy"):
@@ -191,11 +200,6 @@ MENU = [
 ]
 
 
-def brand_link():
-    return (f'<a class="brand" href="index.html">{mark()}<span><span class="brand-name">Храм преподобного Марона<br>Пустынника Сирийского</span>'
-            '<span class="brand-sub">в Старых Панех, на Якиманке</span></span></a>')
-
-
 def header(active):
     nav = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if key == active else ""}>{e(label)}</a>' for key, href, label in NAV)
@@ -242,7 +246,7 @@ def footer(no_gap=False):
         f'<div><p class="foot-title">{e(t)}</p><ul class="foot-list">' + "".join(f'<li><a href="{h}">{e(l)}</a></li>' for l, h in items) + "</ul></div>"
         for t, items in cols)
     return (f'<footer class="site-footer{" no-gap" if no_gap else ""}"><div class="wrap">'
-            f'<div class="foot-grid"><div>{brand_link()}'
+            f'<div class="foot-grid"><div>{brand_link(tone="cream")}'
             f'<p class="foot-text">{e(SITE["address"])}.<br>{e(SITE["metro"])}.</p></div>'
             f'<div><p class="foot-title">Богослужения</p><ul class="foot-list">'
             '<li><p class="foot-text">Обычно литургия совершается в 8:00, в воскресенье — в 7:00 и 9:30. Вечернее богослужение — в 17:00.</p></li>'
@@ -264,10 +268,10 @@ def page(path, title, body, active="", desc="", body_class="", head="", no_gap=F
            + (f'<base href="{base}">\n' if base else "")
            + '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
            f'<title>{e(full)}</title>\n<meta name="description" content="{e(desc)}">\n'
-           '<meta name="theme-color" content="#1B2A4A">\n'
-           '<link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">\n'
+           '<meta name="theme-color" content="#F7F4EC">\n'
+           '<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">\n'
            '<link rel="apple-touch-icon" href="assets/img/icon-180.png">\n'
-           '<link rel="preload" href="assets/fonts/Piazzolla-cyrillic.woff2" as="font" type="font/woff2" crossorigin>\n'
+           '<link rel="preload" href="assets/fonts/CormorantGaramond-cyrillic.woff2" as="font" type="font/woff2" crossorigin>\n'
            '<link rel="preload" href="assets/fonts/GolosText-cyrillic.woff2" as="font" type="font/woff2" crossorigin>\n'
            f'<link rel="stylesheet" href="assets/css/style.css">\n{head}</head>\n'
            f'<body class="{body_class}">\n{SPRITE}\n<a class="skip-link" href="#main">Перейти к содержанию</a>\n'
@@ -316,6 +320,17 @@ def choice(name, options, default=0, cls=""):
 
 
 # ───────────────────────── страницы ─────────────────────────
+PORTRAIT = "--portrait" in sys.argv  # закрытое дизайн-превью с образом преподобного; по умолчанию — достоверная икона
+
+
+def saint_media():
+    """Блок жития: в открытом варианте — достоверная икона в арке, в закрытом превью — образ целиком, с полями и подписью."""
+    if PORTRAIT:
+        return ('<figure class="portrait">' + img("assets/brand/maron-portrait.webp", "Преподобный Марон, пустынник Сирийский", 1136, 1385)
+                + '<figcaption>Преподобный Марон, пустынник Сирийский. Художественный образ — до согласования с храмом</figcaption></figure>')
+    return f'<figure class="arch arch-34">{img(IMG + "icons/01.jpg", "Икона преподобного Марона, пустынника Сирийского", 900, 1231)}</figure>'
+
+
 def home_sections():
     cards = "".join(news_card(n) for n in NEWS[:6])
     anns = "".join(ann_item(a) for a in ANNOUNCEMENTS[:5])
@@ -326,14 +341,14 @@ def home_sections():
             '<p class="panel-foot"><a class="text-link" href="novosti.html#anonsy">Все анонсы</a></p></aside></div></div></section>')
     tiles = "".join(
         f'<a class="tile" href="prihod.html#{t["id"]}"><div class="tile-photo">{img(t["img"], "", 640, 480)}</div>'
+        f'<span class="tile-icon">{icon(t.get("icon", "doc"))}</span>'
         f'<p class="tile-title">{e(t["title"])}</p><p class="tile-text">{e(t["text"])}</p></a>' for t in PARISH)
     parish = (f'<section class="section section-sky"><div class="wrap">'
               '<div class="section-head"><div><h2>Большая семья маленького храма</h2>'
               '<p>Воскресная школа, молодёжный клуб, социальное служение, курсы церковного пения и паломничества — приход живёт не только на богослужении.</p></div>'
               '<a class="text-link" href="prihod.html">О жизни прихода</a></div>'
               f'<div class="tiles">{tiles}</div></div></section>')
-    saint = (f'<section class="section"><div class="wrap split"><div class="split-media">'
-             f'<figure class="arch arch-34">{img(IMG + "icons/01.jpg", "Икона преподобного Марона, пустынника Сирийского", 900, 1231)}</figure></div>'
+    saint = (f'<section class="section"><div class="wrap split"><div class="split-media">' + saint_media() + '</div>'
              '<div><h2>Преподобный Марон, пустынник Сирийский</h2>'
              f'<div class="prose"><p>{e(LIFE)}</p><p>Память преподобного Марона совершается 14 (27) февраля — это престольный праздник нашего храма.</p></div>'
              '<div class="split-actions"><a class="btn btn-secondary" href="maron.html">Житие и акафист</a></div></div></div></section>')
@@ -456,7 +471,9 @@ def maron_page():
              ("16.jpg", "Преподобный Марон, фреска"), ("04.jpg", "Преподобный Марон на горе")]
     gal = "".join(f'<a class="album lb" href="{IMG + "icons/" + p}" data-caption="{e(c)}"><div class="album-photo">{img(IMG + "icons/" + p, c, 900, 1200)}</div></a>' for p, c in icons)
     ak = "".join(f'<p>{e(t)}<br><span class="refrain">{e(txt)}</span></p>' for t, txt in AKATHIST)
-    media = f'<figure class="arch arch-34">{img(IMG + "icons/04.jpg", "Преподобный Марон, пустынник Сирийский", 900, 1072, loading="")}</figure>'
+    media = (f'<figure class="portrait">' + img("assets/brand/maron-portrait.webp", "Преподобный Марон, пустынник Сирийский", 1136, 1385, loading="")
+              + '<figcaption>Преподобный Марон, пустынник Сирийский. Художественный образ — до согласования с храмом</figcaption></figure>') if PORTRAIT \
+        else f'<figure class="arch arch-34">{img(IMG + "icons/04.jpg", "Преподобный Марон, пустынник Сирийский", 900, 1072, loading="")}</figure>'
     body = (page_head("Преподобный Марон, пустынник Сирийский", "Память 14 февраля по старому стилю, 27 февраля по новому стилю — престольный праздник храма.", media)
             + f'<section class="wrap"><div class="prose measure"><h2>Житие</h2><p>{e(LIFE)}</p>'
               "<p>И Подвигоположник Бог благодатью Своею подкреплял святого подвижника и по молитвам его исцелял приходивших к нему для исцеления. Вскоре преподобный стал известен тем, что одною только молитвою исцелял горячку, лихорадку и многие другие болезни, а также изгонял бесов. В течение своей жизни он основал множество обителей и подвигами поста многих иноков сделал угодными Богу. Таким образом, усердно подвизаясь в добродетели, святой Марон врачевал в то же время и тела, и души людей.</p>"
@@ -521,8 +538,9 @@ def treby_page():
     form = (
         '<form class="js-proto-form" novalidate><fieldset class="field"><legend>Записка</legend>'
         + choice("kind", [("О здравии", "О здравии"), ("О упокоении", "Об упокоении")], cls="choice--block") + '</fieldset>'
-        '<div class="field"><label for="names">Имена</label><textarea id="names" name="names" required placeholder="Имена в родительном падеже, через запятую"></textarea>'
-        '<span class="hint">Пишите имена в том виде, в каком они даны при крещении: «Ольги, Иоанна, отрока Сергия».</span></div>'
+        '<div class="field"><label for="names">Имена</label><textarea id="names" name="names" required aria-describedby="names-hint names-error" placeholder="Имена в родительном падеже, через запятую"></textarea>'
+        '<span class="hint" id="names-hint">Пишите имена в том виде, в каком они даны при крещении: «Ольги, Иоанна, отрока Сергия».</span>'
+        '<span class="field-error" id="names-error" hidden>Напишите хотя бы одно имя — без него записку не передать в храм.</span></div>'
         '<div class="field"><label for="type">Вид поминовения</label><select id="type" name="type"><option>Литургия</option><option>Молебен</option>'
         '<option>Панихида</option><option>Молебен с акафистом преподобному Марону</option><option>Молебен о болящих перед иконой «Всецарица»</option></select></div>'
         '<div class="field"><label for="phone">Телефон для связи</label><input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="Не обязателен">'
@@ -597,7 +615,8 @@ if __name__ == "__main__":
     pomoshh_page()
     kontakty_page()
     gallery_page()
-    helpers = {"icon": icon, "e": e, "img": img, "dstr": dstr, "mark": mark, "sprite": SPRITE, "page": page,
+    helpers = {"icon": icon, "e": e, "img": img, "dstr": dstr, "mark": mark,
+               "sprite": SPRITE, "page": page, "brand_link": brand_link,
                "MONTHS_NAME": MONTHS_NAME, "MONTHS_GEN": MONTHS_GEN, "DOW_SHORT": DOW_SHORT, "DOW": DOW,
                "SCHEDULE": SCHEDULE, "NEWS": NEWS, "ANNOUNCEMENTS": ANNOUNCEMENTS, "CLERGY": CLERGY,
                "ALBUMS": ALBUMS, "SITE": SITE, "write": write, "home_sections": home_sections,
@@ -606,6 +625,5 @@ if __name__ == "__main__":
     brand.build(ROOT, helpers)
     import variants  # noqa: E402
     variants.build(ROOT, helpers)
-    with open(os.path.join(ROOT, "assets", "img", "mark.svg"), "w", encoding="utf-8") as f:
-        f.write(MARK_FILE)
-    print("Готово.")
+    write_favicon()
+    print("Готово." + (" (закрытое превью с образом преподобного)" if PORTRAIT else ""))
